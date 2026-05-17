@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Live Chat</h2>
+
+<div id="messages" class="border p-3 mb-3" style="height:300px;overflow:auto">
+    {% if chat_messages %}
+        {% for msg in chat_messages %}
+            <p><strong>{{ msg.username }}:</strong> {{ msg.message }}</p>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No messages yet. Start the conversation below.</p>
+    {% endif %}
+</div>
+
+<input id="message" class="form-control mb-2" placeholder="Enter message" onkeydown="if(event.key === 'Enter'){ sendMessage(); }">
+
+<button onclick="sendMessage()" class="btn btn-primary mb-3">
+    Send
+</button>
+
+<script>
+
+var socket = io();
+
+socket.on('message', function(msg){
+
+    document.getElementById('messages').innerHTML += '<p>'+msg+'</p>';
+
+});
+
+function sendMessage(){
+
+    let msg = document.getElementById('message').value;
+
+    socket.send(msg);
+
+}
+
+</script>
+
+{% endblock %}

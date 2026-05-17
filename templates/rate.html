@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-star"></i> Rate Freelancer</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: #3498db;"></i>
+                    <h3 class="mt-3">Rate This Freelancer</h3>
+                    <p class="text-muted">Your feedback helps maintain quality on our platform</p>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fas fa-id-badge"></i> Bid ID</label>
+                        <div class="form-control-plaintext">
+                            <strong>{{ bid._id }}</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fas fa-star"></i> Rating (1-5 stars)</label>
+                        <div class="rating-input">
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="rating" id="rating1" value="1">
+                                <label class="btn btn-outline-warning" for="rating1">
+                                    <i class="fas fa-star"></i> 1
+                                </label>
+
+                                <input type="radio" class="btn-check" name="rating" id="rating2" value="2">
+                                <label class="btn btn-outline-warning" for="rating2">
+                                    <i class="fas fa-star"></i> 2
+                                </label>
+
+                                <input type="radio" class="btn-check" name="rating" id="rating3" value="3">
+                                <label class="btn btn-outline-warning" for="rating3">
+                                    <i class="fas fa-star"></i> 3
+                                </label>
+
+                                <input type="radio" class="btn-check" name="rating" id="rating4" value="4">
+                                <label class="btn btn-outline-warning" for="rating4">
+                                    <i class="fas fa-star"></i> 4
+                                </label>
+
+                                <input type="radio" class="btn-check" name="rating" id="rating5" value="5" checked>
+                                <label class="btn btn-outline-warning" for="rating5">
+                                    <i class="fas fa-star"></i> 5
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fas fa-pen"></i> Review (Optional)</label>
+                        <textarea name="review" class="form-control" rows="5" placeholder="Share your experience working with this freelancer..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check"></i> Submit Rating
+                        </button>
+                        <a href="/bids" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

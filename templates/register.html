@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card" style="border-top: 5px solid #3498db;">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </h2>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-user"></i> Username</label>
+                        <input type="text" name="username" placeholder="Enter username" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" placeholder="Enter email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" name="password" placeholder="Enter password" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-code"></i> Skills</label>
+                        <input type="text" name="skills" placeholder="e.g., Python, Web Design" class="form-control">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fas fa-briefcase"></i> I am a</label>
+                        <select name="role" class="form-control" required>
+                            <option value="">Select your role</option>
+                            <option value="client">Client</option>
+                            <option value="freelancer">Freelancer</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                        <i class="fas fa-check"></i> Register
+                    </button>
+                </form>
+                
+                <hr>
+                
+                <p class="text-center">Already have an account? <a href="/login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

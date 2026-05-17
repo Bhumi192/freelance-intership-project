@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="hero">
+    <h1><i class="fas fa-rocket"></i> Welcome to FreelanceHub</h1>
+    <p>The Premier Platform Connecting Clients with Talented Freelancers</p>
+    
+    {% if not session.get('user_id') %}
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="/register" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus"></i> Get Started
+            </a>
+            <a href="/login" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+    {% else %}
+        <a href="/dashboard" class="btn btn-primary btn-lg">
+            <i class="fas fa-tasks"></i> View Tasks
+        </a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-briefcase" style="font-size: 2.5rem; color: #3498db;"></i>
+                <h5 class="card-title mt-3">For Clients</h5>
+                <p class="card-text">Post your projects and connect with skilled freelancers. Budget: ₹100 - ₹1000</p>
+                <a href="/post_task" class="btn btn-primary">Post a Task</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-user-tie" style="font-size: 2.5rem; color: #27ae60;"></i>
+                <h5 class="card-title mt-3">For Freelancers</h5>
+                <p class="card-text">Find projects that match your skills and build your portfolio</p>
+                <a href="/dashboard" class="btn btn-success">Browse Tasks</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-star" style="font-size: 2.5rem; color: #f39c12;"></i>
+                <h5 class="card-title mt-3">Ratings & Reviews</h5>
+                <p class="card-text">Build trust with detailed ratings and secure payments</p>
+                <a href="/register" class="btn btn-warning">Join Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

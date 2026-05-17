@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-credit-card"></i> Payment</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="payment-card">
+            <h3><i class="fas fa-receipt"></i> Payment Details</h3>
+            
+            <div class="mb-4">
+                <label class="form-label">Task</label>
+                <div class="form-control-plaintext">
+                    <strong>{{ task.title if task else bid.task_id }}</strong>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label">Freelancer</label>
+                <div class="form-control-plaintext">
+                    <strong>{{ freelancer.username if freelancer else bid.user_id }}</strong>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label">Payment Status</label>
+                <div class="form-control-plaintext">
+                    {% if bid.status == 'completed' %}
+                        <span class="badge bg-success">Completed</span>
+                    {% else %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label">Bid Amount</label>
+                <div class="payment-amount">
+                    ₹ {{ bid.amount }}
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label">Proposal</label>
+                <div class="form-control-plaintext">
+                    <p>{{ bid.proposal }}</p>
+                </div>
+            </div>
+
+            {% if bid.status == 'completed' %}
+                <div class="mb-4">
+                    <label class="form-label">Payment Method</label>
+                    <div class="form-control-plaintext">
+                        <strong>{{ bid.payment_method | replace('_', ' ') | title }}</strong>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Paid At</label>
+                    <div class="form-control-plaintext">
+                        <strong>{{ bid.paid_at.strftime('%Y-%m-%d %H:%M') if bid.paid_at else 'N/A' }}</strong>
+                    </div>
+                </div>
+                <hr>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> Payment already completed for this bid.
+                </div>
+            {% else %}
+                <hr>
+                <form method="POST" class="mt-4">
+                <div class="mb-4">
+                    <label class="form-label"><i class="fas fa-wallet"></i> Payment Method</label>
+                    <select name="payment_method" class="form-control" required>
+                        <option value="" disabled selected>Select Payment Method</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="upi">UPI</option>
+                        <option value="net_banking">Net Banking</option>
+                        <option value="wallet">Digital Wallet</option>
+                    </select>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-lock"></i> Your payment is secure and encrypted.
+                </div>
+                
+                <button type="submit" class="btn btn-success w-100 btn-lg">
+                    <i class="fas fa-check"></i> Complete Payment
+                </button>
+                
+                <a href="/bids" class="btn btn-secondary w-100 mt-2">
+                    <i class="fas fa-arrow-left"></i> Cancel
+                </a>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

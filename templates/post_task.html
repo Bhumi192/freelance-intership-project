@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-5 bg-dark text-white border-0 shadow-lg rounded-4">
+    <h2 style="color: #00d4ff;" class="fw-bold mb-4 text-uppercase">Project Configuration</h2>
+    <form action="/post_task" method="POST">
+        <div class="mb-4">
+            <label class="form-label fw-bold text-muted">Select Project Category</label>
+            <select name="title" id="typeSelect" class="form-select bg-dark text-white border-info shadow-sm" onchange="updateMatching()" required>
+                <option value="" disabled selected>-- Select Specialized Task --</option>
+                <option value="Python Backend" data-skill="Python" data-pay="60.00">Python Backend (Flask/Django)</option>
+                <option value="UI/UX Design" data-skill="Figma" data-pay="45.00">UI/UX Design (Figma)</option>
+                <option value="Data Analysis" data-skill="Excel" data-pay="25.00">Data Entry & Analysis (Excel)</option>
+            </select>
+            <input type="hidden" name="skill_required" id="skillInput">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold text-muted">Detailed Instructions</label>
+            <textarea name="instruction" class="form-control bg-dark text-white border-secondary" rows="3" required></textarea>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label class="form-label fw-bold" style="color: #00ff88;">Budget Reward ($)</label>
+                <input type="number" step="0.01" id="payInput" name="reward" class="form-control bg-dark text-white border-secondary">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-muted">Project Deadline</label>
+                <input type="date" name="deadline" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold" style="color: #00d4ff;">Matching Experts Found</label>
+            <div id="workerList" class="list-group border border-secondary p-2 rounded" style="max-height: 150px; overflow-y: auto;">
+                <small class="text-muted italic">Select a category to fetch matching qualified experts...</small>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-info w-100 py-3 fw-bold shadow-lg">DEPLOY PROJECT TO LIVE PORTAL</button>
+    </form>
+</div>
+
+<script>
+function updateMatching() {
+    const s = document.getElementById('typeSelect');
+    const opt = s.options[s.selectedIndex];
+    const skill = opt.getAttribute('data-skill');
+    
+    document.getElementById('payInput').value = opt.getAttribute('data-pay');
+    document.getElementById('skillInput').value = skill;
+
+    fetch(`/get_matching_freelancers?skill=${skill}`)
+    .then(res => res.json())
+    .then(data => {
+        const list = document.getElementById('workerList');
+        list.innerHTML = "";
+        data.forEach(w => {
+            list.innerHTML += `
+                <div class='text-white p-2 border-bottom border-secondary d-flex justify-content-between'>
+                    <span style="color: #00d4ff;">${w.username}</span> 
+                    <span class="badge bg-primary">Trust: ${w.trust_score}</span>
+                </div>`;
+        });
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-5 offset-md-3">
+        <div class="card" style="border-top: 5px solid #27ae60;">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">
+                    <i class="fas fa-sign-in-alt"></i> Welcome Back
+                </h2>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" placeholder="Enter your email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" name="password" placeholder="Enter your password" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 btn-lg">
+                        <i class="fas fa-arrow-right"></i> Login
+                    </button>
+                </form>
+                
+                <hr>
+                
+                <p class="text-center">Don't have an account? <a href="/register">Register here</a></p>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle"></i> Demo: Use any email and password to register first
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

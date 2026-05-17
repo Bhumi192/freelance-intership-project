@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+    </div>
+</div>
+
+{% if user %}
+    <div class="profile-section">
+        <div class="profile-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="mb-0">{{ user.username }}</h3>
+                    <small class="text-muted">{{ user.role | capitalize }}</small>
+                </div>
+                <div class="text-end">
+                    <div class="rating">
+                        {% for i in range(user.rating | int) %}
+                            <i class="fas fa-star"></i>
+                        {% endfor %}
+                        {% for i in range(5 - (user.rating | int)) %}
+                            <i class="far fa-star"></i>
+                        {% endfor %}
+                    </div>
+                    <small>{{ user.rating }} / 5.0</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-info">
+            <div class="info-item">
+                <div class="info-label"><i class="fas fa-envelope"></i> Email</div>
+                <div class="info-value">{{ user.email }}</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label"><i class="fas fa-briefcase"></i> Role</div>
+                <div class="info-value">{{ user.role | capitalize }}</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label"><i class="fas fa-code"></i> Skills</div>
+                <div class="info-value">{{ user.skills }}</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label"><i class="fas fa-star"></i> Rating</div>
+                <div class="info-value">{{ user.rating }} / 5</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <a href="/post_task" class="btn btn-warning w-100"><i class="fas fa-plus"></i> Post Task</a>
+        </div>
+        <div class="col-md-6">
+            <a href="/bids" class="btn btn-success w-100"><i class="fas fa-handshake"></i> View Bids</a>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i> User profile not found.
+    </div>
+{% endif %}
+
+{% endblock %}

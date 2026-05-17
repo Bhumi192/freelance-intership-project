@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-handshake"></i> My Bids</h2>
+        <p class="text-muted">Manage your bids, ratings and payments</p>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th><i class="fas fa-id-badge"></i> Task</th>
+                <th><i class="fas fa-file-alt"></i> Proposal</th>
+                <th><i class="fas fa-rupee-sign"></i> Bid Amount</th>
+                <th><i class="fas fa-info-circle"></i> Status</th>
+                <th><i class="fas fa-cogs"></i> Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if bids %}
+                {% for bid in bids %}
+                    <tr>
+                        <td>
+                            <strong>{{ bid.task_id }}</strong>
+                        </td>
+                        <td>
+                            <small>{{ bid.proposal[:50] }}...</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-success"><i class="fas fa-rupee-sign"></i> {{ bid.amount }}</span>
+                        </td>
+                        <td>
+                            {% if bid.status == 'pending' %}
+                                <span class="badge bg-warning"><i class="fas fa-clock"></i> Pending</span>
+                            {% elif bid.status == 'completed' %}
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Completed</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ bid.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if bid.status == 'pending' %}
+                                <a href="{{ url_for('payment', bid_id=bid._id|string) }}" class="btn btn-sm btn-success mb-1" title="Make Payment">
+                                    <i class="fas fa-credit-card"></i> Pay
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('payment', bid_id=bid._id|string) }}" class="btn btn-sm btn-info mb-1" title="View Payment Details">
+                                    <i class="fas fa-receipt"></i> Details
+                                </a>
+                            {% endif %}
+                            <a href="{{ url_for('rate_freelancer', bid_id=bid._id|string) }}" class="btn btn-sm btn-primary" title="Rate Freelancer">
+                                <i class="fas fa-star"></i> Rate
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4">
+                        <i class="fas fa-inbox" style="font-size: 2rem; color: #bdc3c7;"></i>
+                        <p class="text-muted mt-2">No bids yet.</p>
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
